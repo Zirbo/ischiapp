@@ -1,0 +1,10 @@
+[Unit]
+Description=Field tracker window (hourly)
+# Only run while a graphical session exists (works for both X11 and Wayland sessions)
+ConditionEnvironment=|DISPLAY
+ConditionEnvironment=|WAYLAND_DISPLAY
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/notify-send "IschiApp" "Time to get up from the sessel"
+ExecStart=%h/.local/share/ischiapp/ischiapp.py -m %h/.local/share/ischiapp/entries.json -f %h/.local/share/ischiapp/fields.json
